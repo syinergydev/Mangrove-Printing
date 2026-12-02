@@ -97,22 +97,20 @@
       return norm(p.name + " " + p.desc + " " + catOf(p.cat).name).indexOf(q) !== -1;
     });
     var html = "";
-    list.forEach(function (p, i) {
+    list.forEach(function (p) {
       var c = catOf(p.cat);
-      var no = ("0" + p.id).slice(-2);
-      var wide = i % 7 === 0 && list.length > 3 ? " wide" : "";
       var vis = p.img
-        ? '<img src="' + esc(p.img) + '" alt="' + esc(p.name) + '" loading="lazy" width="640" height="480">'
+        ? '<img src="' + esc(p.img) + '" alt="' + esc(p.name) + '" loading="lazy" width="640" height="640">'
         : PICT[c.pict];
-      html += '<article class="card' + wide + '"><div class="vis"><span class="no mono">No. ' + no + "</span>" + vis + '</div>' +
-        '<div class="body"><span class="cat mono">' + esc(c.name) + "</span><h3>" + esc(p.name) + "</h3><p>" + esc(p.desc) +
-        '</p><span class="mono muted" style="font-size:.68rem;line-height:1.5">Hubungi CS untuk informasi harga dan spesifikasi</span>' +
-        '<a class="btn wa sm" href="' + waLink(p) + '" target="_blank" rel="noopener">' + WAICON + "Tanyakan Produk</a></div></article>";
+      html += '<article class="card"><div class="vis">' + vis + '</div>' +
+        '<div class="body"><span class="cat">' + esc(c.name) + "</span><h3>" + esc(p.name) + "</h3><p>" + esc(p.desc) + "</p>" +
+        '<div class="foot"><span>Harga &amp; spesifikasi: hubungi CS</span>' +
+        '<a class="ask" href="' + waLink(p) + '" target="_blank" rel="noopener" aria-label="Tanyakan ' + esc(p.name) + ' via WhatsApp">' + WAICON + "Tanyakan</a></div></div></article>";
     });
     grid.innerHTML = html;
     empty.hidden = list.length !== 0;
     var label = state.cat === "all" ? "semua kategori" : catOf(state.cat).name;
-    count.textContent = list.length + " produk · " + label + (state.q ? " · “" + state.q.trim() + "”" : "");
+    count.innerHTML = "<strong>" + list.length + " produk</strong> · " + esc(label) + (state.q ? " · “" + esc(state.q.trim()) + "”" : "");
     if (window.MangroveMotion) window.MangroveMotion.cards(grid.children);
   }
 
